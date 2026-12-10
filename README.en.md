@@ -4,6 +4,8 @@ SkillPX offers an OpenAI-compatible image generation API at `POST https://api.sk
 
 [简体中文 README and 13-model price table](README.md)
 
+- Interactive API Docs (Apifox): https://s.apifox.cn/fa2bdeb7-d619-4ca0-af85-cfd4ded0eeab
+
 ## Model prices in CNY per image
 
 <!-- prices:begin -->

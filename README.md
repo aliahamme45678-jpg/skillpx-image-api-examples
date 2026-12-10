@@ -8,6 +8,7 @@ SkillPX AI 生图 API 兼容 OpenAI Images 标准接口，文生图请求发送�
 
 - [AI 生图 API 介绍](https://api.skillpx.com/)
 - [API 完整文档](https://api.skillpx.com/docs/)
+- 在线调试文档（Apifox）：https://s.apifox.cn/fa2bdeb7-d619-4ca0-af85-cfd4ded0eeab
 - [模型价格与各分辨率单价表](https://api.skillpx.com/docs/pricing/)
 - [13 款模型实测与规格对比](https://api.skillpx.com/docs/compare/)
 - [生图 MCP 一键接入](https://skillpx.com/mcp)
