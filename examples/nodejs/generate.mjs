@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-const baseURL = "https://skillpx.com/v1";
+const baseURL = "https://api.skillpx.com/v1";
 const timeout = 300_000;
 
 function apiError(status, body, headerId) {

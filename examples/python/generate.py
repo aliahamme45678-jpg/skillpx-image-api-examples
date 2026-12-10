@@ -11,7 +11,7 @@ from uuid import uuid4
 import requests
 
 
-BASE_URL = "https://skillpx.com/v1"
+BASE_URL = "https://api.skillpx.com/v1"
 TIMEOUT = 300
 
 

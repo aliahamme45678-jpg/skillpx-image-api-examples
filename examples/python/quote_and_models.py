@@ -13,7 +13,7 @@ def main():
     args = parser.parse_args()
 
     response = requests.get(
-        "https://skillpx.com/api/v1/developer/models",
+        "https://api.skillpx.com/api/v1/developer/models",
         params={"size": args.size},
         timeout=(10, 30),
     )

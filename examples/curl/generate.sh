@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-base_url='https://skillpx.com'
+base_url='https://api.skillpx.com'
 export LC_ALL=C
 
 usage() {

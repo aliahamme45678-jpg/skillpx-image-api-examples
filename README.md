@@ -1,36 +1,41 @@
 # SkillPX AI 生图 API & MCP 调用示例（GPT Image 2.6 / Nano Banana / Seedream）
 
-SkillPX AI 生图 API 兼容 OpenAI Images 标准接口，文生图请求发送到 `POST https://skillpx.com/v1/images/generations`。
-生图按人民币逐张计费，Image 2.6 的 1K 规格最低 **¥0.03/张起**，**失败 0 扣费**，充值积分永不过期。
-国内开发者可以直连 API，也可以让 Cursor、Claude Code、Antigravity 或 Codex 通过远程生图 MCP `https://skillpx.com/mcp` 调用图片工具。
+SkillPX AI 生图 API 兼容 OpenAI Images 标准接口，文生图请求发送到 `POST https://api.skillpx.com/v1/images/generations`。
+生图按人民币逐张计费，Image 2.6 的 1K 规格单价见下表，**失败 0 扣费**，充值积分永不过期。
+国内开发者可以直连 API，也可以让 Cursor、Claude Code、Antigravity 或 Codex 通过远程生图 MCP `https://api.skillpx.com/mcp` 调用图片工具。
 
 [English README](README.en.md)
 
-- [AI 生图 API 介绍](https://skillpx.com/image-api/)
-- [API 完整文档](https://skillpx.com/docs/image-api/)
-- [模型价格与 1K/2K/4K 单价表](https://skillpx.com/docs/image-api/pricing/)
-- [12 款模型实测与规格对比](https://skillpx.com/docs/image-api/compare/)
+- [AI 生图 API 介绍](https://api.skillpx.com/)
+- [API 完整文档](https://api.skillpx.com/docs/)
+- [模型价格与各分辨率单价表](https://api.skillpx.com/docs/pricing/)
+- [13 款模型实测与规格对比](https://api.skillpx.com/docs/compare/)
 - [生图 MCP 一键接入](https://skillpx.com/mcp)
 - [获取 API Key（开发者控制台）](https://skillpx.com/developer)
 
-## 12 款生图模型、分辨率与人民币单价
+## 13 款生图模型、分辨率与人民币单价
 
-单位为人民币元/张。每列对应一个计费分辨率，`—` 表示该模型没有这一档。表格于 2026-12-10 与公开模型目录及官网价格表核对。1 元兑换 10 积分，API、MCP 和网页生图共用账户积分。调用前查询当前模型状态和尺寸报价。[模型价格与 1K/2K/4K 单价表](https://skillpx.com/docs/image-api/pricing/)
+单位为人民币元/张。每列对应一个计费分辨率，`—` 表示该模型没有这一档。表格于 2026-12-10 与公开模型目录及官网价格表核对。1 元兑换 10 积分，API、MCP 和网页生图共用账户积分。调用前查询当前模型状态和尺寸报价。[模型价格与各分辨率单价表](https://api.skillpx.com/docs/pricing/)
 
-| 系列 | 型号 | Model ID | 1K | 1.5K | 2K | 4K |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| Image | Image 2.6 | `image-2.6` | ¥0.03 | — | — | — |
-| Image | Image 2.0 | `gpt-image-2.0` | ¥0.03 | — | — | — |
-| Image | Image 2.6 Flare | `gpt-image-2.6-flare` | ¥0.06 | — | — | — |
-| Image | Image 2.6 Sunburst | `gpt-image-2.6-sunburst` | ¥0.10 | — | — | — |
-| Image | Image 2.5 | `gpt-image-2.5` | ¥0.05 | — | ¥0.10 | ¥0.14 |
-| Image | Image 2.5 极速版 | `gpt-image-2.5-flare` | ¥0.12 | — | ¥0.14 | ¥0.17 |
-| Image | Image 2.5 专业版 | `gpt-image-2.5-sunburst` | ¥0.14 | — | ¥0.17 | ¥0.20 |
-| Nano Banana | Nano Banana 2.0 | `nano-banana-2` | ¥0.08 | — | ¥0.10 | ¥0.12 |
-| Nano Banana | Nano Banana 2.1 | `nano-banana-2.1` | ¥0.10 | — | ¥0.12 | ¥0.14 |
-| Nano Banana | Nano Banana Pro | `nano-banana-pro` | ¥0.14 | — | ¥0.18 | ¥0.22 |
-| Seedream | Seedream 5.0 Pro | `seedream-5.0-pro` | ¥0.12 | — | ¥0.14 | — |
-| Seedream | Seedream 5.5 | `seedream-5.5` | ¥0.20 | ¥0.22 | ¥0.27 | — |
+<!-- prices:begin -->
+| Model ID | 1K | 1.5K | 2K | 4K | 8K |
+|---|---:|---:|---:|---:|---:|
+| `gpt-image-2.0` | ¥0.03 | — | — | — | — |
+| `image-2.6` | ¥0.03 | — | — | — | — |
+| `gpt-image-2.6-flare` | ¥0.06 | — | — | — | — |
+| `gpt-image-2.6-sunburst` | ¥0.10 | — | — | — | — |
+| `gpt-image-2.5` | ¥0.05 | — | ¥0.10 | ¥0.14 | — |
+| `gpt-image-2.5-flare` | ¥0.12 | — | ¥0.14 | ¥0.17 | — |
+| `gpt-image-2.5-sunburst` | ¥0.14 | — | ¥0.17 | ¥0.20 | — |
+| `nano-banana-2` | ¥0.06 | — | ¥0.07 | ¥0.08 | — |
+| `nano-banana-2.1` | ¥0.07 | — | ¥0.08 | ¥0.09 | — |
+| `nano-banana-3` | ¥0.07 | — | ¥0.09 | ¥0.10 | ¥0.14 |
+| `nano-banana-pro` | ¥0.10 | — | ¥0.12 | ¥0.14 | — |
+| `seedream-5.5` | ¥0.20 | ¥0.22 | ¥0.27 | — | — |
+| `seedream-5.0-pro` | ¥0.12 | — | ¥0.14 | — | — |
+<!-- prices:end -->
+
+4K/8K 建议客户端 `timeout >= 180s`，优先使用 `url` 返回格式。旧地址 `https://skillpx.com/v1/*` 持续兼容，不会 301。
 
 ## 5 分钟快速上手
 
@@ -50,7 +55,7 @@ PowerShell 7 可用 `$env:SKILLPX_API_KEY = Read-Host -MaskInput 'SkillPX API Ke
 
 ```bash
 # 直接调用接口，返回 JSON（Bash / Git Bash）
-curl -fsS --retry 0 --max-time 300 'https://skillpx.com/v1/images/generations' \
+curl -fsS --retry 0 --max-time 300 'https://api.skillpx.com/v1/images/generations' \
   -H "Authorization: Bearer $SKILLPX_API_KEY" \
   -H "Idempotency-Key: $SKILLPX_OPERATION_ID" \
   -H 'Content-Type: application/json' \
@@ -82,13 +87,13 @@ SkillPX 生图 MCP 使用 Streamable HTTP。登录 MCP 接入页取得 `SKILLPX_
 
 ### Cursor
 
-将 `skillpx` 条目合并到用户目录的 `~/.cursor/mcp.json`，或使用项目内的 `.cursor/mcp.json`。配置文件可直接复制。[Cursor 配置文件](mcp/cursor-mcp.json) · [Cursor 接入说明](https://skillpx.com/docs/image-api/mcp/cursor/)
+将 `skillpx` 条目合并到用户目录的 `~/.cursor/mcp.json`，或使用项目内的 `.cursor/mcp.json`。配置文件可直接复制。[Cursor 配置文件](mcp/cursor-mcp.json) · [Cursor 接入说明](https://api.skillpx.com/docs/mcp/cursor/)
 
 ```json
 {
   "mcpServers": {
     "skillpx": {
-      "url": "https://skillpx.com/mcp",
+      "url": "https://api.skillpx.com/mcp",
       "headers": {
         "Authorization": "Bearer ${env:SKILLPX_MCP_KEY}"
       }
@@ -99,14 +104,14 @@ SkillPX 生图 MCP 使用 Streamable HTTP。登录 MCP 接入页取得 `SKILLPX_
 
 ### Claude Code
 
-将 `skillpx` 条目合并到项目根目录的 `.mcp.json`，启动 Claude Code 后在 `/mcp` 检查状态。[Claude Code 配置文件](mcp/claude-code-mcp.json) · [Claude Code 接入说明](https://skillpx.com/docs/image-api/mcp/claude-code/)
+将 `skillpx` 条目合并到项目根目录的 `.mcp.json`，启动 Claude Code 后在 `/mcp` 检查状态。[Claude Code 配置文件](mcp/claude-code-mcp.json) · [Claude Code 接入说明](https://api.skillpx.com/docs/mcp/claude-code/)
 
 ```json
 {
   "mcpServers": {
     "skillpx": {
       "type": "http",
-      "url": "https://skillpx.com/mcp",
+      "url": "https://api.skillpx.com/mcp",
       "headers": {
         "Authorization": "Bearer ${SKILLPX_MCP_KEY}"
       }
@@ -117,13 +122,13 @@ SkillPX 生图 MCP 使用 Streamable HTTP。登录 MCP 接入页取得 `SKILLPX_
 
 ### Antigravity
 
-从 MCP 管理界面打开实际使用的 `mcp_config.json`，合并 `skillpx` 条目，并在本机用户配置中替换 `your_mcp_key_here`。真实 Key 仅留在本机。[Antigravity 配置文件](mcp/antigravity-mcp.json) · [Antigravity 接入说明](https://skillpx.com/docs/image-api/mcp/antigravity/)
+从 MCP 管理界面打开实际使用的 `mcp_config.json`，合并 `skillpx` 条目，并在本机用户配置中替换 `your_mcp_key_here`。真实 Key 仅留在本机。[Antigravity 配置文件](mcp/antigravity-mcp.json) · [Antigravity 接入说明](https://api.skillpx.com/docs/mcp/antigravity/)
 
 ```json
 {
   "mcpServers": {
     "skillpx": {
-      "serverUrl": "https://skillpx.com/mcp",
+      "serverUrl": "https://api.skillpx.com/mcp",
       "headers": {
         "Authorization": "Bearer your_mcp_key_here"
       }
@@ -134,11 +139,11 @@ SkillPX 生图 MCP 使用 Streamable HTTP。登录 MCP 接入页取得 `SKILLPX_
 
 ### Codex
 
-将这段配置合并到 `~/.codex/config.toml`，在 Codex 的进程环境中设置 `SKILLPX_MCP_KEY`。[Codex 配置文件](mcp/codex-mcp.toml) · [Codex 接入说明](https://skillpx.com/docs/image-api/mcp/codex/)
+将这段配置合并到 `~/.codex/config.toml`，在 Codex 的进程环境中设置 `SKILLPX_MCP_KEY`。[Codex 配置文件](mcp/codex-mcp.toml) · [Codex 接入说明](https://api.skillpx.com/docs/mcp/codex/)
 
 ```toml
 [mcp_servers.skillpx]
-url = "https://skillpx.com/mcp"
+url = "https://api.skillpx.com/mcp"
 bearer_token_env_var = "SKILLPX_MCP_KEY"
 ```
 
@@ -146,19 +151,19 @@ bearer_token_env_var = "SKILLPX_MCP_KEY"
 
 ### SkillPX 生图 API 兼容 OpenAI SDK 吗？
 
-兼容 OpenAI Images 文生图调用。Python 的 `OpenAI(base_url=...)` 和 Node.js 的 `new OpenAI({ baseURL: ... })` 都设为 `https://skillpx.com/v1`，填入 SkillPX 开发者 Key 和表中的 Model ID，调用 `images.generate`。每次传 `n: 1`，客户端兼容 `url` 和 `b64_json`。[API 完整文档](https://skillpx.com/docs/image-api/)
+兼容 OpenAI Images 文生图调用。Python 的 `OpenAI(base_url=...)` 和 Node.js 的 `new OpenAI({ baseURL: ... })` 都设为 `https://api.skillpx.com/v1`，填入 SkillPX 开发者 Key 和表中的 Model ID，调用 `images.generate`。每次传 `n: 1`，客户端兼容 `url` 和 `b64_json`。[API 完整文档](https://api.skillpx.com/docs/)
 
 ### 生图失败或客户端超时会扣费吗？
 
-服务端成功出图才扣费，服务端判定失败不扣费。客户端超时后，服务端仍可能完成并计费。先用 `bash examples/curl/generate.sh usage "$SKILLPX_REQUEST_ID"` 查询，拿不到请求 ID 时查最近记录或开发者控制台。[API 完整文档](https://skillpx.com/docs/image-api/)
+服务端成功出图才扣费，服务端判定失败不扣费。客户端超时后，服务端仍可能完成并计费。先用 `bash examples/curl/generate.sh usage "$SKILLPX_REQUEST_ID"` 查询，拿不到请求 ID 时查最近记录或开发者控制台。[API 完整文档](https://api.skillpx.com/docs/)
 
 ### 怎么用幂等键防重复出图和扣费？
 
-每次新任务使用唯一 `Idempotency-Key`。同一任务如需重发，使用原键和原参数，并关闭 SDK 自动重试。已登记的键再次提交时会返回 `409 duplicate_request` 和原 `request_id`，可据此查询原任务的用量状态。[API 完整文档](https://skillpx.com/docs/image-api/)
+每次新任务使用唯一 `Idempotency-Key`。同一任务如需重发，使用原键和原参数，并关闭 SDK 自动重试。已登记的键再次提交时会返回 `409 duplicate_request` 和原 `request_id`，可据此查询原任务的用量状态。[API 完整文档](https://api.skillpx.com/docs/)
 
 ### 如何免费查精确尺寸和计费档位？
 
-调用 `GET https://skillpx.com/api/v1/developer/models?size=2048x1152`，查看对应模型的 `size_quote`，重点看 `status`、`billing_tier` 和 `price_credits`。例如 Nano Banana Pro 对 `2048x1152` 报 2K 档 ¥0.18/张，Image 2.6 对这个尺寸返回 `unsupported_size`。成功询价后，生成仍传原始宽高。查询免鉴权且不扣费。[API 完整文档](https://skillpx.com/docs/image-api/)
+调用 `GET https://api.skillpx.com/api/v1/developer/models?size=2048x1152`，查看对应模型的 `size_quote`，重点看 `status`、`billing_tier` 和 `price_credits`。例如 Nano Banana Pro 对 `2048x1152` 报 2K 档，单价见上表，Image 2.6 对这个尺寸返回 `unsupported_size`。成功询价后，生成仍传原始宽高。查询免鉴权且不扣费。[API 完整文档](https://api.skillpx.com/docs/)
 
 ### API Key 和 MCP Key 从哪里获取？
 

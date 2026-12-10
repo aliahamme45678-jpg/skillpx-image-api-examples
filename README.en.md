@@ -1,8 +1,30 @@
 # SkillPX AI Image Generation API & MCP Examples
 
-SkillPX offers an OpenAI-compatible image generation API at `POST https://skillpx.com/v1/images/generations` (SDK base URL: `https://skillpx.com/v1`). The API supports GPT Image 2.6, Nano Banana, and Seedream. Pricing starts at **CNY ¥0.03 per image** for Image 2.6 at 1K. SkillPX charges only for successful generations, and purchased credits never expire. Developers in mainland China can access the API directly.
+SkillPX offers an OpenAI-compatible image generation API at `POST https://api.skillpx.com/v1/images/generations` (SDK base URL: `https://api.skillpx.com/v1`). The API supports GPT Image 2.6, Nano Banana, and Seedream. The table below lists CNY prices for every supported size. SkillPX charges only for successful generations, and purchased credits never expire. Developers in mainland China can access the API directly.
 
-[简体中文 README and 12-model price table](README.md)
+[简体中文 README and 13-model price table](README.md)
+
+## Model prices in CNY per image
+
+<!-- prices:begin -->
+| Model ID | 1K | 1.5K | 2K | 4K | 8K |
+|---|---:|---:|---:|---:|---:|
+| `gpt-image-2.0` | ¥0.03 | — | — | — | — |
+| `image-2.6` | ¥0.03 | — | — | — | — |
+| `gpt-image-2.6-flare` | ¥0.06 | — | — | — | — |
+| `gpt-image-2.6-sunburst` | ¥0.10 | — | — | — | — |
+| `gpt-image-2.5` | ¥0.05 | — | ¥0.10 | ¥0.14 | — |
+| `gpt-image-2.5-flare` | ¥0.12 | — | ¥0.14 | ¥0.17 | — |
+| `gpt-image-2.5-sunburst` | ¥0.14 | — | ¥0.17 | ¥0.20 | — |
+| `nano-banana-2` | ¥0.06 | — | ¥0.07 | ¥0.08 | — |
+| `nano-banana-2.1` | ¥0.07 | — | ¥0.08 | ¥0.09 | — |
+| `nano-banana-3` | ¥0.07 | — | ¥0.09 | ¥0.10 | ¥0.14 |
+| `nano-banana-pro` | ¥0.10 | — | ¥0.12 | ¥0.14 | — |
+| `seedream-5.5` | ¥0.20 | ¥0.22 | ¥0.27 | — | — |
+| `seedream-5.0-pro` | ¥0.12 | — | ¥0.14 | — | — |
+<!-- prices:end -->
+
+For 4K/8K use `timeout=180` seconds or longer and prefer `url` responses. The original `https://skillpx.com/v1/*` endpoints remain compatible without redirects.
 
 ## Generate an image
 
@@ -22,16 +44,16 @@ node examples/nodejs/generate.mjs --client fetch --format url
 
 The [Python client](examples/python/generate.py) also supports `--client requests`. The [Node.js client](examples/nodejs/generate.mjs) supports `--client sdk` after `npm install --no-save --package-lock=false openai`. Both clients save URLs or Base64 images to `output/`.
 
-The [cURL script](examples/curl/generate.sh) also accepts `4k` for Nano Banana Pro and `usage [REQUEST_ID]` for read-only usage records. If a request times out, check usage before resending. Reuse the original `Idempotency-Key` and payload for the same operation. A registered duplicate returns HTTP 409 and the original request ID. [API reference](https://skillpx.com/docs/image-api/)
+The [cURL script](examples/curl/generate.sh) also accepts `4k` for Nano Banana Pro and `usage [REQUEST_ID]` for read-only usage records. If a request times out, check usage before resending. Reuse the original `Idempotency-Key` and payload for the same operation. A registered duplicate returns HTTP 409 and the original request ID. [API reference](https://api.skillpx.com/docs/)
 
 ## Check model availability and pricing
 
-Call `GET https://skillpx.com/api/v1/developer/models?size=2048x1152` without credentials, or run `python examples/python/quote_and_models.py 2048x1152` with `requests` installed. Each model's `size_quote` reports size support, the billing tier, and the price in credits. Ten credits equal CNY ¥1. [Current CNY pricing](https://skillpx.com/docs/image-api/pricing/) · [Model comparison](https://skillpx.com/docs/image-api/compare/)
+Call `GET https://api.skillpx.com/api/v1/developer/models?size=2048x1152` without credentials, or run `python examples/python/quote_and_models.py 2048x1152` with `requests` installed. Each model's `size_quote` reports size support, the billing tier, and the price in credits. Ten credits equal CNY ¥1. [Current CNY pricing](https://api.skillpx.com/docs/pricing/) · [Model comparison](https://api.skillpx.com/docs/compare/)
 
 ## Connect the remote image generation MCP
 
-Use `https://skillpx.com/mcp` as the Streamable HTTP endpoint. Obtain a SkillPX MCP key from the MCP setup page and use it as the bearer token. Set `SKILLPX_MCP_KEY` in the client environment for Cursor, Claude Code, and Codex. For Antigravity, substitute the placeholder in your local user configuration. [MCP setup](https://skillpx.com/mcp)
+Use `https://api.skillpx.com/mcp` as the Streamable HTTP endpoint. Obtain a SkillPX MCP key from the MCP setup page and use it as the bearer token. Set `SKILLPX_MCP_KEY` in the client environment for Cursor, Claude Code, and Codex. For Antigravity, substitute the placeholder in your local user configuration. [MCP setup](https://skillpx.com/mcp)
 
 [Cursor](mcp/cursor-mcp.json) · [Claude Code](mcp/claude-code-mcp.json) · [Antigravity](mcp/antigravity-mcp.json) · [Codex](mcp/codex-mcp.toml)
 
-[SkillPX AI Image Generation API](https://skillpx.com/image-api/) · [MIT License](LICENSE)
+[SkillPX AI Image Generation API](https://api.skillpx.com/) · [MIT License](LICENSE)
