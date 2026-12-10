@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "skillpx": {
+      "serverUrl": "https://skillpx.com/mcp",
+      "headers": {
+        "Authorization": "Bearer your_mcp_key_here"
+      }
+    }
+  }
+}
