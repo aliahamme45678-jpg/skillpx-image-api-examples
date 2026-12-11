@@ -2,16 +2,17 @@
 
 SkillPX offers an OpenAI-compatible image generation API at `POST https://api.skillpx.com/v1/images/generations` (SDK base URL: `https://api.skillpx.com/v1`). The API supports GPT Image 2.6, Nano Banana, and Seedream. The table below lists CNY prices for every supported size. SkillPX charges only for successful generations, and purchased credits never expire. Developers in mainland China can access the API directly.
 
-[简体中文 README and 13-model price table](README.md)
+[简体中文 README and 12-model price table](README.md)
 
 - Interactive API Docs (Apifox): https://s.apifox.cn/fa2bdeb7-d619-4ca0-af85-cfd4ded0eeab
 
 ## Model prices in CNY per image
 
+All 12 models support reference image edits with the same per-image pricing as generation. The four Nano Banana models share 10 concurrent generation or edit requests per API key by default. Contact support for higher limits.
+
 <!-- prices:begin -->
 | Model ID | 1K | 1.5K | 2K | 4K | 8K |
 |---|---:|---:|---:|---:|---:|
-| `gpt-image-2.0` | ¥0.03 | — | — | — | — |
 | `image-2.6` | ¥0.03 | — | — | — | — |
 | `gpt-image-2.6-flare` | ¥0.06 | — | — | — | — |
 | `gpt-image-2.6-sunburst` | ¥0.10 | — | — | — | — |
@@ -27,6 +28,16 @@ SkillPX offers an OpenAI-compatible image generation API at `POST https://api.sk
 <!-- prices:end -->
 
 For 4K/8K use `timeout=180` seconds or longer and prefer `url` responses. The original `https://skillpx.com/v1/*` endpoints remain compatible without redirects.
+
+## Edit an image
+
+Set `SKILLPX_API_KEY` and a fresh `SKILLPX_OPERATION_ID` for each distinct operation. Choose one example. The Python and Node examples use the OpenAI SDK. [Edit API guide](https://api.skillpx.com/docs/image-to-image-api/)
+
+```bash
+python examples/python/edit.py product.webp
+node examples/nodejs/edit.mjs product.webp
+bash examples/curl/edit.sh product.webp
+```
 
 ## Generate an image
 

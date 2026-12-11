@@ -10,18 +10,19 @@ SkillPX AI 生图 API 兼容 OpenAI Images 标准接口，文生图请求发送�
 - [API 完整文档](https://api.skillpx.com/docs/)
 - 在线调试文档（Apifox）：https://s.apifox.cn/fa2bdeb7-d619-4ca0-af85-cfd4ded0eeab
 - [模型价格与各分辨率单价表](https://api.skillpx.com/docs/pricing/)
-- [13 款模型实测与规格对比](https://api.skillpx.com/docs/compare/)
+- [12 款模型实测与规格对比](https://api.skillpx.com/docs/compare/)
 - [生图 MCP 一键接入](https://skillpx.com/mcp)
 - [获取 API Key（开发者控制台）](https://skillpx.com/developer)
 
-## 13 款生图模型、分辨率与人民币单价
+## 12 款生图模型、分辨率与人民币单价
 
 单位为人民币元/张。每列对应一个计费分辨率，`—` 表示该模型没有这一档。表格于 2026-12-10 与公开模型目录及官网价格表核对。1 元兑换 10 积分，API、MCP 和网页生图共用账户积分。调用前查询当前模型状态和尺寸报价。[模型价格与各分辨率单价表](https://api.skillpx.com/docs/pricing/)
+
+12 款模型均支持垫图，与文生图同价。Nano Banana 四款模型的文生图和垫图共用单 Key 默认 10 个并发名额，大批量需求可联系提额。
 
 <!-- prices:begin -->
 | Model ID | 1K | 1.5K | 2K | 4K | 8K |
 |---|---:|---:|---:|---:|---:|
-| `gpt-image-2.0` | ¥0.03 | — | — | — | — |
 | `image-2.6` | ¥0.03 | — | — | — | — |
 | `gpt-image-2.6-flare` | ¥0.06 | — | — | — | — |
 | `gpt-image-2.6-sunburst` | ¥0.10 | — | — | — | — |
@@ -37,6 +38,16 @@ SkillPX AI 生图 API 兼容 OpenAI Images 标准接口，文生图请求发送�
 <!-- prices:end -->
 
 4K/8K 建议客户端 `timeout >= 180s`，优先使用 `url` 返回格式。旧地址 `https://skillpx.com/v1/*` 持续兼容，不会 301。
+
+## 垫图与图生图
+
+设置 `SKILLPX_API_KEY`，为每次独立操作设置新的 `SKILLPX_OPERATION_ID`。以下三种调用任选一种，Python 和 Node 示例使用 OpenAI SDK。[参考图编辑文档](https://api.skillpx.com/docs/image-to-image-api/)
+
+```bash
+python examples/python/edit.py product.webp
+node examples/nodejs/edit.mjs product.webp
+bash examples/curl/edit.sh product.webp
+```
 
 ## 5 分钟快速上手
 
